@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultora Imobiliária Premium - RE/MAX Vantagem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .property-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+        }
+        
+        .award-badge {
+            background: linear-gradient(45deg, #d4af37, #f7ef8a);
+            animation: shine 2s infinite;
+            border-radius: 8px;
+        }
+        
+        @keyframes shine {
+            0% { box-shadow: 0 0 5px rgba(212, 175, 55, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.8); }
+            100% { box-shadow: 0 0 5px rgba(212, 175, 55, 0.5); }
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #d4af37, transparent);
+            margin: 40px auto;
+            width: 80%;
+        }
+        
+        .nav-link {
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #d4af37;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .btn-gold {
+            background: linear-gradient(45deg, #d4af37, #f7ef8a);
+            color: #1e293b;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        .btn-outline-gold {
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-gold:hover {
+            background: #d4af37;
+            color: #1e293b;
+        }
+        
+        .hero-image {
+            background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100%;
+            width: 100%;
+            border-radius: 12px;
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #d4af37, #f7ef8a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .property-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .property-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .property-card:hover .property-overlay {
+            opacity: 1;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 90%;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #1e293b;
+        }
+        
+        /* Botões de idioma em dourado com fundo preto */
+        .btn-language {
+            background-color: #000000;
+            color: #d4af37 !important;
+            border: 1px solid #d4af37;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-language:hover {
+            background-color: #d4af37;
+            color: #000000 !important;
+            transform: translateY(-2px);
+        }
+        
+        .btn-language.active {
+            background-color: #d4af37;
+            color: #000000 !important;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 smooth-scroll bg-gray-50">
+    <!-- Language Toggle - Ambos em dourado com fundo preto -->
+    <div class="fixed top-4 right-4 z-50 flex space-x-2">
+        <button id="btn-pt" onclick="translatePage('pt')" class="btn-language px-3 py-1 rounded-full text-sm font-medium active">PT</button>
+        <button id="btn-en" onclick="translatePage('en')" class="btn-language px-3 py-1 rounded-full text-sm font-medium">EN</button>
+    </div>
+
+  <!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<!-- Navigation -->
+<nav class="bg-white shadow-lg fixed w-full top-0 z-30">
+  <div class="max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center h-16">
+      
+      <!-- Bloco Esquerdo: Logo + Nome + Remax Vantagem -->
+      <div class="flex items-center space-x-2 flex-1">
+        <!-- Ícone inicial -->
+        <div class="w-10 h-10 bg-gradient-to-br from-gold-500 to-yellow-300 rounded-full flex items-center justify-center">
+          <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+          </svg>
+        </div>
+
+        <!-- Logo Remax Vantagem -->
+        <img src="https://ik.imagekit.io/ij9blp5q7/horizontal-removebg-preview.png?updatedAt=1755565337241" 
+             alt="Remax Vantagem" 
+             class="h-14 object-contain"/>
+
+        <!-- Nome em assinatura -->
+        <span style="font-family: 'Great Vibes', cursive; font-size: 2.2rem; color:#b8860b;">
+          Susana Freire - Real Estate</span>
+        
+      </div>
+      
+      <!-- Bloco Direito: Links -->
+      <div class="hidden md:flex items-center space-x-4 ml-30">
+
+        <a href="#inicio" class="nav-link text-gray-700 hover:text-gold-600 px-3 py-2 rounded-md text-sm font-medium transition-colors" data-translate="nav-home">Início</a>
+        <a href="#imoveis" class="nav-link text-gray-700 hover:text-gold-600 px-3 py-2 rounded-md text-sm font-medium transition-colors" data-translate="nav-properties">Imóveis</a>
+        <a href="#empreendimentos" class="nav-link text-gray-700 hover:text-gold-600 px-3 py-2 rounded-md text-sm font-medium transition-colors" data-translate="nav-developments">Empreendimentos</a>
+        <a href="#sobre" class="nav-link text-gray-700 hover:text-gold-600 px-3 py-2 rounded-md text-sm font-medium transition-colors" data-translate="nav-about">Sobre</a>
+        <a href="#financiamento" class="nav-link text-gray-700 hover:text-gold-600 px-3 py-2 rounded-md text-sm font-medium transition-colors" data-translate="nav-financing">Financiamento</a>
+        <a href="#contatos" class="nav-link text-gray-700 hover:text-gold-600 px-3 py-2 rounded-md text-sm font-medium transition-colors" data-translate="nav-contact">Contatos</a>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+
+
+    <!-- Hero Section -->
+    <section id="inicio" class="gradient-bg pt-20 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6" data-translate="hero-title">Excelência em Consultoria Imobiliária</h1>
+                    <p class="text-xl mb-8 max-w-3xl" data-translate="hero-subtitle">Especializada em imóveis de alto padrão, oferecendo soluções personalizadas para clientes exigentes que buscam qualidade, exclusividade e o melhor retorno sobre investimento.</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#imoveis" class="btn-gold px-8 py-3 rounded-full font-semibold text-center" data-translate="hero-cta1">Descobrir Imóveis</a>
+                        <a href="#contatos" class="btn-outline-gold px-8 py-3 rounded-full font-semibold text-center" data-translate="hero-cta2">Agendar Consultoria</a>
+                    </div>
+                </div>
+                <div class="hidden lg:block">
+                    <div class="hero-image h-96"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Gallery -->
+    <section id="imoveis" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-translate="properties-title">Imóveis Exclusivos</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-translate="properties-subtitle">Uma seleção criteriosa de propriedades premium que combinam localização privilegiada, arquitetura refinada e alto potencial de valorização.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Property 1 -->
+                <div class="property-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="property-image" style="background-image: url('https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                        <div class="property-overlay">
+                            <button class="bg-white text-gray-800 px-4 py-2 rounded-full font-semibold" onclick="openPropertyModal(1)">Ver Detalhes</button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold" data-translate="property1-title">Apartamento T3 - Lisboa</h3>
+                            <span class="bg-gold-100 text-gold-800 text-xs font-medium px-2 py-1 rounded">Premium</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 text-sm" data-translate="property1-desc">Moderno apartamento com vista para o rio, totalmente renovado com acabamentos de luxo.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-gold-600">€450.000</span>
+                            <button class="text-gold-600 font-semibold text-sm flex items-center" onclick="openPropertyModal(1)">
+                                Detalhes <i class="ml-1 fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property 2 -->
+                <div class="property-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="property-image" style="background-image: url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                        <div class="property-overlay">
+                            <button class="bg-white text-gray-800 px-4 py-2 rounded-full font-semibold" onclick="openPropertyModal(2)">Ver Detalhes</button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold" data-translate="property2-title">Moradia T4 - Cascais</h3>
+                            <span class="bg-gold-100 text-gold-800 text-xs font-medium px-2 py-1 rounded">Exclusivo</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 text-sm" data-translate="property2-desc">Casa familiar com jardim e piscina, em zona premium com vista para o mar.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-gold-600">€750.000</span>
+                            <button class="text-gold-600 font-semibold text-sm flex items-center" onclick="openPropertyModal(2)">
+                                Detalhes <i class="ml-1 fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property 3 -->
+                <div class="property-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="property-image" style="background-image: url('https://images.unsplash.com/photo-1536376072261-38c75010e6c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                        <div class="property-overlay">
+                            <button class="bg-white text-gray-800 px-4 py-2 rounded-full font-semibold" onclick="openPropertyModal(3)">Ver Detalhes</button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold" data-translate="property3-title">Loft T2 - Porto</h3>
+                            <span class="bg-gold-100 text-gold-800 text-xs font-medium px-2 py-1 rounded">Investimento</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 text-sm" data-translate="property3-desc">Espaço único no centro histórico, ideal para investimento ou residência criativa.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-gold-600">€320.000</span>
+                            <button class="text-gold-600 font-semibold text-sm flex items-center" onclick="openPropertyModal(3)">
+                                Detalhes <i class="ml-1 fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#contatos" class="btn-gold px-8 py-3 rounded-full font-semibold inline-block" data-translate="properties-cta">Solicitar Catálogo Completo</a>
+            </div>
+        </div>
+    </section>
+
+
+<!-- Seção de Empreendimentos Luxuosa -->
+<section id="empreendimentos" class="py-20 bg-gradient-to-br from-gray-50 via-white to-gold-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Cabeçalho com Elemento Decorativo -->
+        <div class="text-center mb-16 relative">
+            <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-gold-400 to-gold-600 rounded-full"></div>
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4 relative">
+                <span class="bg-gradient-to-r from-gold-600 to-gold-400 bg-clip-text text-transparent" data-translate="developments-title">Empreendimentos de Excelência</span>
+            </h2>
+<h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-translate="properties-title">Os Nossos Empreendimentos</h2>
+
+            <p class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed" data-translate="developments-subtitle">Projetos arquitetónicos exclusivos que redefinem o conceito de luxo e sofisticação, com atenção aos mínimos detalhes.</p>
+        </div>
+
+        <!-- Galeria de Empreendimentos -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+            
+    <!-- Empreendimento 1 - Luxo Clássico -->
+<div class="development-card group bg-white rounded-3xl shadow-2xl overflow-hidden hover:shadow-3xl transition-all duration-500 transform hover:-translate-y-3 border border-gold-200">
+<div class="relative h-60 overflow-hidden rounded-t-3xl">
+    <img src="https://ik.imagekit.io/ij9blp5q7/IMG_20250810_195033.jpg?updatedAt=1754852219703" 
+         alt="Residencial Premium" 
+         class="w-full h-full object-cover">
+    <div class="absolute top-4 left-4">
+   <span class="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">⭐ Premium</span>
+
+    </div>
+    <div class="absolute top-4 right-4">
+        <span class="bg-white/90 text-gold-600 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">Fase Final</span>
+    </div>
+</div>
+
+    
+    <div class="p-8">
+        <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center mr-4 shadow-lg">
+                <i class="fas fa-building text-blue text-lg"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white-900" data-translate="dev1-title">Residencial Premium</h3>
+        </div>
+        
+        <p class="text-gray-700 mb-6 leading-relaxed border-l-4 border-gold-400 pl-4" data-translate="dev1-desc">Condomínio fechado com apartamentos de luxo, piscina, spa, ginásio e serviços de concierge 24/7.</p>
+        
+        <div class="space-y-3 mb-8">
+            <div class="flex items-center text-sm text-gray-600">
+                <i class="fas fa-map-marker-alt mr-3 text-blue-500 text-lg"></i>
+                <span class="font-medium" data-translate="dev1-location">Oeiras • Zona Premium</span>
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+                <i class="fas fa-euro-sign mr-3 text-blue-500 text-lg"></i>
+                <span>A partir de <strong class="text-blue-600 text-lg">€380.000</strong></span>
+            </div>
+            <div class="flex items-center text-sm text-blue-600 font-semibold">
+                <i class="fas fa-clock mr-3 text-lg"></i>
+                <span>Entrega: Dezembro 2024</span>
+            </div>
+        </div>
+        
+        <div class="flex space-x-3">
+            <button onclick="openDevelopmentModal(1)" class="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 px-4 rounded-xl font-semibold hover:from-gold-600 hover:to-gold-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                <i class="fas fa-info-circle mr-2"></i> Detalhes
+            </button>
+            <button onclick="contactForPartnership(1)" class="bg-gradient-to-r from-blue-800 to-gray-900 text-white py-3 px-4 rounded-xl font-semibold hover:from-gray-700 hover:to-blue-800 transition-all duration-300 transform hover:scale-105 shadow-lg border-2 border-gold-500">
+                <i class="fas fa-handshake mr-2"></i> Parceria
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Empreendimento 2 - Sustentabilidade -->
+<div class="development-card group bg-white rounded-3xl shadow-2xl overflow-hidden hover:shadow-3xl transition-all duration-500 transform hover:-translate-y-3 border border-green-200">
+    <div class="relative h-60 overflow-hidden rounded-t-3xl">
+    <img src="https://ik.imagekit.io/ij9blp5q7/SH.jpg?updatedAt=1756329748140" 
+         alt="Residencial Premium" 
+         class="w-full h-full object-cover">
+    <div class="absolute top-4 left-4">
+       <span class="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">⭐ Premium</span>
+
+    </div>
+    <div class="absolute top-4 right-4">
+        <span class="bg-white/90 text-gold-600 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">Sustentabilidade</span>
+    </div>
+</div>
+
+    
+    <div class="p-8">
+        <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mr-4 shadow-lg">
+                <i class="fas fa-leaf text-white text-lg"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900" data-translate="dev2-title">Eco Village</h3>
+        </div>
+        
+        <p class="text-gray-700 mb-6 leading-relaxed border-l-4 border-green-400 pl-4" data-translate="dev2-desc">Moradias sustentáveis com painéis solares, sistemas de reaproveitamento de água e jardins privativos.</p>
+        
+        <div class="space-y-3 mb-8">
+            <div class="flex items-center text-sm text-gray-600">
+                <i class="fas fa-map-marker-alt mr-3 text-green-500 text-lg"></i>
+                <span class="font-medium" data-translate="dev2-location">Sintra • Natureza</span>
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+                <i class="fas fa-euro-sign mr-3 text-green-500 text-lg"></i>
+                <span>A partir de <strong class="text-green-600 text-lg">€520.000</strong></span>
+            </div>
+            <div class="flex items-center text-sm text-green-600 font-semibold">
+                <i class="fas fa-clock mr-3 text-lg"></i>
+                <span>Entrega: Março 2025</span>
+            </div>
+        </div>
+        
+        <div class="flex space-x-3">
+            <button onclick="openDevelopmentModal(2)" class="flex-1 bg-gradient-to-r from-green-500 to-green-600 text-white py-3 px-4 rounded-xl font-semibold hover:from-green-600 hover:to-green-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                <i class="fas fa-info-circle mr-2"></i> Detalhes
+            </button>
+            <button onclick="contactForPartnership(2)" class="bg-gradient-to-r from-gray-800 to-gray-700 text-white py-3 px-4 rounded-xl font-semibold hover:from-gray-700 hover:to-gray-600 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                <i class="fas fa-handshake mr-2"></i> Parceria
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Empreendimento 3 - Moderno -->
+<div class="development-card group bg-white rounded-3xl shadow-2xl overflow-hidden hover:shadow-3xl transition-all duration-500 transform hover:-translate-y-3 border border-purple-200">
+    <div class="relative h-60 overflow-hidden rounded-t-3xl">
+    <img src="https://ik.imagekit.io/ij9blp5q7/Fachada.jpg?updatedAt=1756249997025" 
+         alt="Skyline Tower" 
+         class="w-full h-full object-cover">
+    <div class="absolute top-4 left-4">
+        <span class="bg-purple-500 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">⭐ Premium</span>
+    </div>
+    <div class="absolute top-4 right-4">
+        <span class="bg-white/90 text-purple-600 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">Luxo</span>
+    </div>
+</div>
+
+    
+    <div class="p-8">
+        <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full flex items-center justify-center mr-4 shadow-lg">
+                <i class="fas fa-city text-white text-lg"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900" data-translate="dev3-title">Skyline Tower</h3>
+        </div>
+        
+        <p class="text-gray-700 mb-6 leading-relaxed border-l-4 border-purple-400 pl-4" data-translate="dev3-desc">Apartamentos modernos com vista panorâmica, áreas comuns premium e localização central.</p>
+        
+        <div class="space-y-3 mb-8">
+            <div class="flex items-center text-sm text-gray-600">
+                <i class="fas fa-map-marker-alt mr-3 text-purple-500 text-lg"></i>
+                <span class="font-medium" data-translate="dev3-location">Lisboa • Centro</span>
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+                <i class="fas fa-euro-sign mr-3 text-purple-500 text-lg"></i>
+                <span>A partir de <strong class="text-purple-600 text-lg">€750.000</strong></span>
+            </div>
+            <div class="flex items-center text-sm text-purple-600 font-semibold">
+                <i class="fas fa-clock mr-3 text-lg"></i>
+                <span>Entrega: Julho 2025</span>
+            </div>
+        </div>
+        
+        <div class="flex space-x-3">
+            <button onclick="openDevelopmentModal(3)" class="flex-1 bg-gradient-to-r from-purple-500 to-purple-600 text-white py-3 px-4 rounded-xl font-semibold hover:from-purple-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                <i class="fas fa-info-circle mr-2"></i> Detalhes
+            </button>
+            <button onclick="contactForPartnership(3)" class="bg-gradient-to-r from-gray-800 to-gray-700 text-white py-3 px-4 rounded-xl font-semibold hover:from-gray-700 hover:to-gray-600 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                <i class="fas fa-handshake mr-2"></i> Parceria
+            </button>
+        </div>
+    </div>
+</div>
+
+        <!-- Indicadores de Navegação -->
+        <div class="flex justify-center space-x-2 mb-12">
+            <span class="w-3 h-3 bg-gold-500 rounded-full"></span>
+            <span class="w-3 h-3 bg-gold-300 rounded-full"></span>
+            <span class="w-3 h-3 bg-gold-300 rounded-full"></span>
+        </div>
+    </div>
+</section>
+    
+           <!-- Chamada para Promotores -->
+<div class="bg-gradient-to-r from-gold-500 to-yellow-400 rounded-2xl p-8 mb-12 text-gray-900 text-center relative overflow-hidden">
+    <div class="absolute -right-10 -top-10 w-40 h-40 bg-white opacity-10 rounded-full"></div>
+    <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-white opacity-10 rounded-full"></div>
+    
+    <h3 class="text-2xl md:text-3xl font-bold mb-4" data-translate="promoter-title">Promotor Imobiliário?</h3>
+    <p class="text-lg mb-6 max-w-2xl mx-auto text-gray-800" data-translate="promoter-subtitle">Trabalhe com uma equipa que valoriza a qualidade, a transparência e os resultados excepcionais.</p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="text-center">
+            <div class="w-16 h-16 bg-white bg-opacity-30 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="fas fa-chart-line text-2xl text-gray-900"></i>
+            </div>
+            <h4 class="font-semibold mb-2 text-gray-900" data-translate="promoter-benefit1">Vendas Aceleradas</h4>
+            <p class="text-sm text-gray-800" data-translate="promoter-benefit1-desc">Estratégias de marketing que garantem vendas rápidas</p>
+        </div>
+        <div class="text-center">
+            <div class="w-16 h-16 bg-white bg-opacity-30 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="fas fa-users text-2xl text-gray-900"></i>
+            </div>
+            <h4 class="font-semibold mb-2 text-gray-900" data-translate="promoter-benefit2">Rede de Clientes</h4>
+            <p class="text-sm text-gray-800" data-translate="promoter-benefit2-desc">Acesso a investidores e compradores qualificados</p>
+        </div>
+        <div class="text-center">
+            <div class="w-16 h-16 bg-white bg-opacity-30 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="fas fa-medal text-2xl text-gray-900"></i>
+            </div>
+            <h4 class="font-semibold mb-2 text-gray-900" data-translate="promoter-benefit3">Reputação Consolidada</h4>
+            <p class="text-sm text-gray-800" data-translate="promoter-benefit3-desc">Anos de experiência no mercado</p>
+        </div>
+    </div>
+    
+    <button onclick="contactForPartnership('promoter')" class="bg-gradient-to-r from-yellow-500 to-orange-500 text-white px-8 py-3 rounded-full font-semibold hover:from-yellow-600 hover:to-orange-600 transition-all duration-300 transform hover:scale-105 shadow-lg" data-translate="promoter-cta">
+        <i class="fas fa-handshake mr-2"></i> Quero Trabalhar Consigo
+    </button>
+</div>
+            <!-- Investor Benefits -->
+            <div class="bg-gradient-to-r from-gray-800 to-gray-900 rounded-2xl p-8 mb-12 text-white">
+                <h3 class="text-2xl font-bold text-center mb-8" data-translate="investor-title">Vantagens para Investidores</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gold-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-chart-line text-white text-2xl"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2" data-translate="benefit1-title">Rentabilidade Garantida</h4>
+                        <p class="text-gray-300 text-sm" data-translate="benefit1-desc">ROI médio de 6-8% ao ano com contratos de arrendamento premium</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gold-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-map-marked-alt text-white text-2xl"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2" data-translate="benefit2-title">Localização Premium</h4>
+                        <p class="text-gray-300 text-sm" data-translate="benefit2-desc">Zonas de alta valorização com infraestruturas de excelência</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gold-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user-tie text-white text-2xl"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2" data-translate="benefit3-title">Acompanhamento Total</h4>
+                        <p class="text-gray-300 text-sm" data-translate="benefit3-desc">Gestão integral do investimento com relatórios trimestrais</p>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Exclusive Opportunities Button -->
+    <div class="text-center">
+      <button onclick="showExclusiveOpportunities()" class="btn-gold px-8 py-4 rounded-full font-semibold text-lg shadow-lg" data-translate="exclusive-btn">
+        <i class="fas fa-gem mr-2"></i> Oportunidades Exclusivas
+      </button>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- About Section -->
+    <section id="sobre" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-translate="about-title">A Sua Consultora de Confiança</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-translate="about-subtitle">Experiência, dedicação e resultados comprovados no mercado imobiliário de luxo</p>
+            </div>
+            
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div class="relative">
+        <!-- Moldura -->
+ <div class="relative inline-block rounded-xl shadow-xl overflow-hidden">
+    <img src="https://ik.imagekit.io/ij9blp5q7/Su%20(1).jpg?updatedAt=1759003653860" 
+         alt="Susana Freire" 
+         class="block rounded-xl">
+</div>
+
+
+                    <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-xl shadow-lg w-3/4">
+                        <h3 class="text-xl font-bold mb-2">Susana Freire</h3>
+                        <p class="text-gray-600 text-sm" data-translate="consultant-title">Consultora Imobiliária Certificada RE/MAX</p>
+                        <div class="mt-4 flex space-x-2">
+                            <div class="bg-gold-100 text-gold-800 text-xs px-2 py-1 rounded">RE/MAX</div>
+                            <div class="bg-gold-100 text-gold-800 text-xs px-2 py-1 rounded">15+ anos</div>
+                            <div class="bg-gold-100 text-gold-800 text-xs px-2 py-1 rounded">Especialista</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold mb-6" data-translate="consultant-name">Susana Freire</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed" data-translate="consultant-desc">Com mais anos de experiência no mercado imobiliário de luxo, dedico-me a encontrar as melhores soluções para clientes exigentes. A minha paixão é transformar sonhos em realidade, oferecendo um serviço personalizado que vai além da simples transação imobiliária.</p>
+                    
+                    <div class="mb-8">
+                        <h4 class="font-semibold mb-4" data-translate="specialties-title">Áreas de Especialização</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-check text-gold-500 mr-2"></i>
+                                <span data-translate="specialty1">Imóveis de Luxo</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check text-gold-500 mr-2"></i>
+                                <span data-translate="specialty2">Investimento Imobiliário</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check text-gold-500 mr-2"></i>
+                                <span data-translate="specialty3">Consultoria Financeira</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check text-gold-500 mr-2"></i>
+                                <span data-translate="specialty4">Gestão de Património</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Awards -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="award-badge text-center p-4 rounded-lg">
+                            <div class="text-2xl mb-2">🏆</div>
+                            <div class="font-semibold text-sm" data-translate="award1">TOP PRODUCER 2023/24</div>
+                        </div>
+                        <div class="award-badge text-center p-4 rounded-lg">
+                            <div class="text-2xl mb-2">⭐</div>
+                            <div class="font-semibold text-sm" data-translate="award2">Top Vendas 2022</div>
+                        </div>
+                        <div class="award-badge text-center p-4 rounded-lg">
+                            <div class="text-2xl mb-2">🎯</div>
+                            <div class="font-semibold text-sm" data-translate="award3">Excelência Cliente</div>
+                        </div>
+                        <div class="award-badge text-center p-4 rounded-lg">
+                            <div class="text-2xl mb-2">💎</div>
+                            <div class="font-semibold text-sm" data-translate="award4">Prémio Qualidade</div>
+                      </div>    
+</div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-gray-50 text-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-translate="testimonials-title">O Que Os Nossos Clientes Dizem</h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-translate="testimonials-subtitle">Depoimentos de clientes que confiaram na nossa expertise para realizar os seus sonhos imobiliários</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="testimonial-card p-6 bg-white rounded-lg shadow-md border border-gray-200 hover:shadow-lg transition-shadow duration-300">
+        <div class="flex items-center mb-4">
+          <div class="w-12 h-12 bg-yellow-400 rounded-full mr-4 flex items-center justify-center text-white text-xl font-bold">C</div>
+          <div>
+            <h4 class="font-semibold text-gray-900">Carlos Silva</h4>
+            <p class="text-yellow-600 text-sm" data-translate="testimonial1-role">Investidor</p>
+          </div>
+        </div>
+        <p class="text-gray-700" data-translate="testimonial1-text">"A Susana superou todas as expectativas. Encontrou-me o investimento perfeito e acompanhou todo o processo com profissionalismo excecional."</p>
+        <div class="mt-4 text-yellow-500">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+      </div>
+
+      <div class="testimonial-card p-6 bg-white rounded-lg shadow-md border border-gray-200 hover:shadow-lg transition-shadow duration-300">
+        <div class="flex items-center mb-4">
+          <div class="w-12 h-12 bg-yellow-400 rounded-full mr-4 flex items-center justify-center text-white text-xl font-bold">A</div>
+          <div>
+            <h4 class="font-semibold text-gray-900">Ana Rodrigues</h4>
+            <p class="text-yellow-600 text-sm" data-translate="testimonial2-role">Compradora</p>
+          </div>
+        </div>
+        <p class="text-gray-700" data-translate="testimonial2-text">"Obrigada por tornar a compra da nossa casa um processo tão tranquilo. A atenção aos detalhes e o conhecimento de mercado foram impressionantes."</p>
+        <div class="mt-4 text-yellow-500">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+      </div>
+
+      <div class="testimonial-card p-6 bg-white rounded-lg shadow-md border border-gray-200 hover:shadow-lg transition-shadow duration-300">
+        <div class="flex items-center mb-4">
+          <div class="w-12 h-12 bg-yellow-400 rounded-full mr-4 flex items-center justify-center text-white text-xl font-bold">M</div>
+          <div>
+            <h4 class="font-semibold text-gray-900">Miguel Santos</h4>
+            <p class="text-yellow-600 text-sm" data-translate="testimonial3-role">Vendedor</p>
+          </div>
+        </div>
+        <p class="text-gray-700" data-translate="testimonial3-text">"Vendi a minha propriedade acima do valor de mercado em tempo recorde. Recomendo vivamente os serviços da Susana."</p>
+        <div class="mt-4 text-yellow-500">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- Financing Section -->
+    <section id="financiamento" class="py-16 bg-black text-gray-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-yellow-300 mb-4" data-translate="financing-title">Soluções de Financiamento</h2>
+      <p class="text-lg text-gray-400 max-w-2xl mx-auto" data-translate="financing-subtitle">
+        Parcerias com as principais instituições financeiras para oferecer as melhores condições de crédito
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+      <div>
+        <div class="bg-gradient-to-br from-yellow-600 to-yellow-800 rounded-xl p-8 text-black mb-4 shadow-lg">
+          <div class="flex items-center mb-4">
+            <i class="fas fa-handshake text-2xl mr-3 text-black"></i>
+            <h3 class="text-2xl font-bold" data-translate="partner-title">Parcerias com +10 Instituições</h3>
+          </div>
+          <p class="text-lg" data-translate="partner-desc">
+            Acesso privilegiado às melhores condições do mercado através da nossa rede de parceiros financeiros
+          </p>
+        </div>
+
+        <div class="space-y-3 mb-6 text-gray-300">
+          <div class="flex items-center">
+            <i class="fas fa-check text-yellow-500 mr-3"></i>
+            <span data-translate="benefit-rate">Taxas de juro competitivas</span>
+          </div>
+          <div class="flex items-center">
+            <i class="fas fa-check text-yellow-500 mr-3"></i>
+            <span data-translate="benefit-approval">Aprovação em 48h</span>
+          </div>
+          <div class="flex items-center">
+            <i class="fas fa-check text-yellow-500 mr-3"></i>
+            <span data-translate="benefit-transfer">Transferência de crédito gratuita</span>
+          </div>
+          <div class="flex items-center">
+            <i class="fas fa-check text-yellow-500 mr-3"></i>
+            <span data-translate="benefit-support">Acompanhamento personalizado</span>
+          </div>
+        </div>
+
+        <div class="mt-2">
+          <button
+            onclick="openFinancingModal()"
+            class="w-full py-3 rounded-lg font-semibold bg-gray-800 text-yellow-300 hover:bg-gray-700 transition shadow-md"
+            data-translate="financing-simulator"
+          >
+            Simulador Transferência de crédito
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-gray-900 rounded-xl p-8 border border-yellow-700 shadow-lg">
+        <h3 class="text-xl font-bold mb-6 text-yellow-300" data-translate="transfer-title">Transferência de Crédito</h3>
+        <p class="text-gray-400 mb-6" data-translate="transfer-desc">
+          Poupe milhares de euros transferindo o seu crédito habitação. Analisamos a sua situação atual e encontramos a melhor solução.
+        </p>
+
+        <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-yellow-600 shadow-inner">
+          <div class="flex items-center mb-2">
+            <i class="fas fa-piggy-bank text-yellow-600 mr-2"></i>
+            <span class="font-semibold text-gray-100" data-translate="savings-title">Poupança Média:</span>
+          </div>
+          <div class="text-2xl font-bold text-yellow-500" data-translate="savings-amount">€15.000 - €30.000</div>
+          <div class="text-sm text-gray-500" data-translate="savings-period">ao longo do empréstimo</div>
+        </div>
+
+        <div class="mt-6">
+          <button
+            onclick="openFinancingModal()"
+            class="w-full py-3 rounded-lg font-semibold bg-yellow-600 text-black hover:bg-yellow-500 transition shadow-md"
+            data-translate="financing-cta"
+          >
+            Simular Financiamento
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- Contact Form -->
+<section id="contatos" class="py-16 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-translate="contact-title">Entre em Contato</h2>
+            <p class="text-lg text-gray-700" data-translate="contact-subtitle">Estou pronta para ajudar no seu próximo projeto imobiliário</p>
+        </div>
+        
+        <div class="bg-gray-100 rounded-xl shadow-lg p-8">
+            <form onsubmit="handleContactForm(event)" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="nome" class="block text-sm font-medium text-gray-800 mb-2" data-translate="form-name">Nome</label>
+                        <input type="text" id="nome" name="nome" required class="w-full px-4 py-3 rounded-lg focus:ring-2 focus:ring-gold-500 transition-all">
+                    </div>
+                    <div>
+                        <label for="telefone" class="block text-sm font-medium text-gray-800 mb-2" data-translate="form-phone">Telefone</label>
+                        <input type="tel" id="telefone" name="telefone" required class="w-full px-4 py-3 rounded-lg focus:ring-2 focus:ring-gold-500 transition-all">
+                    </div>
+                </div>
+                
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-800 mb-2" data-translate="form-email">Email</label>
+                    <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg focus:ring-2 focus:ring-gold-500 transition-all">
+                </div>
+                
+                <div>
+                    <label for="interesse" class="block text-sm font-medium text-gray-800 mb-2" data-translate="form-interest">Interesse Principal</label>
+                    <select id="interesse" name="interesse" class="w-full px-4 py-3 rounded-lg focus:ring-2 focus:ring-gold-500 transition-all">
+                        <option value="compra" data-translate="interest-buy">Comprar Imóvel</option>
+                        <option value="venda" data-translate="interest-sell">Vender Imóvel</option>
+                        <option value="investimento" data-translate="interest-invest">Investimento</option>
+                        <option value="financiamento" data-translate="interest-finance">Financiamento</option>
+                        <option value="outro" data-translate="interest-other">Outro</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label for="mensagem" class="block text-sm font-medium text-gray-800 mb-2" data-translate="form-help">Onde posso ajudar?</label>
+                    <textarea id="mensagem" name="mensagem" rows="4" required class="w-full px-4 py-3 rounded-lg focus:ring-2 focus:ring-gold-500 transition-all" placeholder="Descreva o seu projeto ou necessidade..."></textarea>
+                </div>
+                
+                <div class="text-center">
+                    <button type="submit" class="btn-gold px-8 py-3 rounded-lg font-semibold" data-translate="form-submit">Enviar Mensagem</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- CSS do botão dourado e bordas com efeito de brilho -->
+<style>
+/* Botão dourado */
+.btn-gold {
+    background-color: #D4AF37;
+    color: white;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+.btn-gold:hover {
+    background-color: #b8962c;
+}
+
+/* Inputs, selects e textarea com borda dourada e efeito hover/focus */
+input, select, textarea {
+    border: 2px solid #D4AF37; /* borda dourada normal */
+    background-color: #f5f5f5; /* cinza claro */
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:hover, select:hover, textarea:hover,
+input:focus, select:focus, textarea:focus {
+    border-color: #FFD700; /* dourado mais brilhante */
+    box-shadow: 0 0 6px rgba(212, 175, 55, 0.6); /* leve brilho dourado */
+    outline: none;
+}
+</style>
+
+<footer class="bg-gray-900 text-gray-200 py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 text-center md:text-left">
+      <div class="col-span-1 lg:col-span-1 flex flex-col items-center md:items-start">
+        <img
+          src="https://ik.imagekit.io/ij9blp5q7/horizontal-removebg-preview.png"
+          alt="RE/MAX Vantagem"
+          class="h-20 w-auto object-contain mb-4"
+        />
+        <p class="text-md text-gray-400" data-translate="footer-tagline">"O seu sonho imobiliário é a minha missão"</p>
+      </div>
+
+      <div class="col-span-1 lg:col-span-1">
+        <h4 class="font-bold text-yellow-400 text-lg mb-4">Contactos</h4>
+        <ul class="space-y-2 text-gray-300">
+          <li class="flex items-center justify-center md:justify-start">
+            <i class="fas fa-phone-alt text-yellow-500 mr-3"></i>
+            <span class="font-semibold">+351 962 323 123</span>
+          </li>
+          <li class="flex items-center justify-center md:justify-start">
+            <i class="fab fa-whatsapp text-yellow-500 mr-3"></i>
+            <span class="font-semibold">+351 962 323 123</span>
+          </li>
+          <li class="flex items-center justify-center md:justify-start">
+            <i class="fas fa-envelope text-yellow-500 mr-3"></i>
+            <a href="mailto:sifreire@remax.pt" class="hover:text-yellow-400 transition-colors">sifreire@remax.pt</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col-span-1 lg:col-span-1">
+        <h4 class="font-bold text-yellow-400 text-lg mb-4">Onde nos Encontrar</h4>
+        <p class="text-gray-300">
+          Calçada da Rinchoa, 4B<br />
+          2635-612 Rio de Mouro
+        </p>
+        <a
+          href="https://www.google.com/maps/search/Calçada+da+Rinchoa,+4B,+Rio+de+Mouro"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center mt-4 text-yellow-500 hover:text-yellow-400 transition-colors"
+        >
+          <i class="fas fa-map-marker-alt mr-2"></i>
+          Ver no Mapa
+        </a>
+      </div>
+
+      <div class="col-span-1 lg:col-span-1">
+        <h4 class="font-bold text-yellow-400 text-lg mb-4">Siga-nos</h4>
+        <div class="flex justify-center md:justify-start space-x-6">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-yellow-400 transition-colors">
+            <i class="fab fa-instagram text-2xl"></i>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-yellow-400 transition-colors">
+            <i class="fab fa-facebook text-2xl"></i>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-yellow-400 transition-colors">
+            <i class="fab fa-linkedin text-2xl"></i>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-yellow-400 transition-colors">
+            <i class="fab fa-youtube text-2xl"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-gray-700 text-gray-500 text-sm text-center">
+      <p data-translate="footer-copyright">© 2025 Susana Freire RE/MAX Vantagem Home. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/351962323123" target="_blank" rel="noopener noreferrer" class="floating-whatsapp bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-colors">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- Property Modal -->
+    <div id="propertyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closePropertyModal()">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Financing Modal -->
+    <div id="financingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeFinancingModal()">&times;</span>
+            <h3 class="text-2xl font-bold mb-4" data-translate="financing-modal-title">Simulação de Financiamento</h3>
+            <p class="text-gray-600 mb-6" data-translate="financing-modal-text">Preencha os dados abaixo para receber uma simulação personalizada.</p>
+            
+            <form class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2" data-translate="financing-form-value">Valor do Imóvel</label>
+                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-transparent" placeholder="€">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2" data-translate="financing-form-entrada">Entrada</label>
+                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-transparent" placeholder="€">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2" data-translate="financing-form-prazo">Prazo (anos)</label>
+                    <input type="number" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-transparent" placeholder="30">
+                </div>
+                <button type="submit" class="btn-gold w-full py-3 rounded-lg font-semibold" data-translate="financing-form-submit">Solicitar Simulação</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Translation data
+        const translations = {
+            pt: {
+                'nav-brand': 'Susana Freire - Consultora Imobiliária Certificada',
+                'nav-home': 'Início',
+                'nav-properties': 'Imóveis',
+                'nav-developments': 'Empreendimentos',
+                'nav-about': 'Sobre',
+                'nav-financing': 'Financiamento',
+                'nav-contact': 'Contatos',
+                'hero-title': 'Excelência em Consultoria Imobiliária',
+                'hero-subtitle': 'Especializada em imóveis de alto padrão, oferecendo soluções personalizadas para clientes exigentes que buscam qualidade, exclusividade e o melhor retorno sobre investimento.',
+                'hero-cta1': 'Descobrir Imóveis',
+                'hero-cta2': 'Agendar Consultoria',
+                'stat-properties': 'Imóveis Vendidos',
+                'stat-years': 'Anos de Experiência',
+                'stat-satisfaction': 'Satisfação do Cliente',
+                'stat-volume': 'Volume de Transações',
+                'properties-title': 'Imóveis Exclusivos',
+                'properties-subtitle': 'Uma seleção criteriosa de propriedades premium que combinam localização privilegiada, arquitetura refinada e alto potencial de valorização.',
+                'property1-title': 'Apartamento T3 - Lisboa',
+                'property1-desc': 'Moderno apartamento com vista para o rio, totalmente renovado com acabamentos de luxo.',
+                'property2-title': 'Moradia T4 - Cascais',
+                'property2-desc': 'Casa familiar com jardim e piscina, em zona premium com vista para o mar.',
+                'property3-title': 'Loft T2 - Porto',
+                'property3-desc': 'Espaço único no centro histórico, ideal para investimento ou residência criativa.',
+                'properties-cta': 'Solicitar Catálogo Completo',
+                'developments-title': 'Empreendimentos de Luxo',
+                'developments-subtitle': 'Projetos arquitetónicos exclusivos que redefinem o conceito de luxo e sofisticação, com atenção aos mínimos detalhes.',
+                'dev1-title': 'Residencial Premium',
+                'dev1-desc': 'Condomínio fechado com apartamentos de luxo, piscina, spa, ginásio e serviços de concierge 24/7.',
+                'dev1-location': 'Oeiras • A partir de €380.000',
+                'dev2-title': 'Eco Village',
+                'dev2-desc': 'Moradias sustentáveis com painéis solares, sistemas de reaproveitamento de água e jardins privativos.',
+                'dev2-location': 'Sintra • A partir de €520.000',
+                'investor-title': 'Vantagens para Investidores',
+                'benefit1-title': 'Rentabilidade Garantida',
+                'benefit1-desc': 'ROI médio de 6-8% ao ano com contratos de arrendamento premium',
+                'benefit2-title': 'Localização Premium',
+                'benefit2-desc': 'Zonas de alta valorização com infraestruturas de excelência',
+                'benefit3-title': 'Acompanhamento Total',
+                'benefit3-desc': 'Gestão integral do investimento com relatórios trimestrais',
+                'exclusive-btn': 'Oportunidades Exclusivas',
+                'about-title': 'A Sua Consultora de Confiança',
+                'about-subtitle': 'Experiência, dedicação e resultados comprovados no mercado imobiliário de luxo',
+                'consultant-title': 'Consultora Imobiliária Certificada RE/MAX',
+                'consultant-name': 'Susana Freire',
+                'consultant-desc': 'Com anos de experiência no mercado imobiliário, dedico-me a encontrar as melhores soluções para clientes exigentes. A minha paixão é transformar sonhos em realidade, oferecendo um serviço personalizado que vai além da simples transação imobiliária.',
+                'specialties-title': 'Áreas de Especialização',
+                'specialty1': 'Imóveis de Luxo',
+                'specialty2': 'Investimento Imobiliário',
+                'specialty3': 'Consultoria Financeira',
+                'specialty4': 'Especialista em angariação e venda de imóveis',
+                'award1': 'TOP PRODUCER 2023/24',
+                'award2': 'Prémio 100%',
+                'award3': 'Excelência Cliente',
+                'award4': 'Prémio Qualidade',
+                'testimonials-title': 'O Que Os Nossos Clientes Dizem',
+                'testimonials-subtitle': 'Depoimentos de clientes que confiaram na nossa expertise para realizar os seus sonhos imobiliários',
+                'testimonial1-role': 'Investidor',
+                'testimonial1-text': '"A Susana superou todas as expectativas. Encontrou-me o investimento perfeito e acompanhou todo o processo com profissionalismo excecional."',
+                'testimonial2-role': 'Compradora',
+                'testimonial2-text': '"Obrigada por tornar a compra da nossa casa um processo tão tranquilo. A atenção aos detalhes e o conhecimento de mercado foram impressionantes."',
+                'testimonial3-role': 'Vendedor',
+                'testimonial3-text': '"Vendi a minha propriedade acima do valor de mercado em tempo recorde. Recomendo vivamente os serviços da Susana."',
+                'financing-title': 'Soluções de Financiamento',
+                'financing-subtitle': 'Parcerias com as principais instituições financeiras para oferecer as melhores condições de crédito',
+                'partner-title': 'Parcerias com +10 Instituições',
+                'partner-desc': 'Acesso privilegiado às melhores condições do mercado através da nossa rede de parceiros financeiros',
+                'benefit-rate': 'Taxas de juro competitivas',
+                'benefit-approval': 'Aprovação em 48h',
+                'benefit-transfer': 'Transferência de crédito gratuita',
+                'benefit-support': 'Acompanhamento personalizado',
+                'transfer-title': 'Transferência de Crédito',
+                'transfer-desc': 'Poupe milhares de euros transferindo o seu crédito habitação. Analisamos a sua situação atual e encontramos a melhor solução.',
+                'savings-title': 'Poupança Média:',
+                'savings-amount': '€15.000 - €30.000',
+                'savings-period': 'ao longo do empréstimo',
+                'financing-cta': 'Simular Financiamento',
+                'financing-modal-title': 'Simulação de Financiamento',
+                'financing-modal-text': 'Preencha os dados abaixo para receber uma simulação personalizada.',
+                'financing-form-value': 'Valor do Imóvel',
+                'financing-form-entrada': 'Entrada',
+                'financing-form-prazo': 'Prazo (anos)',
+                'financing-form-submit': 'Solicitar Simulação',
+                'contact-title': 'Entre em Contato',
+                'contact-subtitle': 'Pronta para ajudar no seu próximo projeto imobiliário',
+                'form-name': 'Nome',
+                'form-phone': 'Telefone',
+                'form-email': 'Email',
+                'form-interest': 'Interesse Principal',
+                'interest-buy': 'Comprar Imóvel',
+                'interest-sell': 'Vender Imóvel',
+                'interest-invest': 'Investimento',
+                'interest-finance': 'Financiamento',
+                'interest-other': 'Outro',
+                'form-help': 'Onde posso ajudar?',
+                'form-submit': 'Enviar Mensagem',
+                'footer-tagline': '"O seu sonho imobiliário é a minha missão"',
+                'footer-phone': 'Telemóvel',
+                'footer-whatsapp': 'WhatsApp',
+                'footer-email': 'E-mail',
+                'footer-copyright': '© 2024 RE/MAX Vantagem. Todos os direitos reservados.'
+            },
+            en: {
+                'nav-brand': 'Real Estate Consultant',
+                'nav-home': 'Home',
+                'nav-properties': 'Properties',
+                'nav-developments': 'Developments',
+                'nav-about': 'About',
+                'nav-financing': 'Financing',
+                'nav-contact': 'Contact',
+                'hero-title': 'Excellence in Real Estate Consulting',
+                'hero-subtitle': 'Specialized in high-end properties, offering personalized solutions for demanding clients seeking quality, exclusivity and the best return on investment.',
+                'hero-cta1': 'Discover Properties',
+                'hero-cta2': 'Schedule Consultation',
+                'stat-properties': 'Properties Sold',
+                'stat-years': 'Years of Experience',
+                'stat-satisfaction': 'Client Satisfaction',
+                'stat-volume': 'Transaction Volume',
+                'properties-title': 'Exclusive Properties',
+                'properties-subtitle': 'A careful selection of premium properties that combine prime location, refined architecture and high appreciation potential.',
+                'property1-title': '3-Bedroom Apartment - Lisbon',
+                'property1-desc': 'Modern apartment with river view, fully renovated with luxury finishes.',
+                'property2-title': '4-Bedroom House - Cascais',
+                'property2-desc': 'Family home with garden and pool, in premium area with sea view.',
+                'property3-title': '2-Bedroom Loft - Porto',
+                'property3-desc': 'Unique space in historic center, ideal for investment or creative residence.',
+                'properties-cta': 'Request Full Catalog',
+                'developments-title': 'Luxury Developments',
+                'developments-subtitle': 'Exclusive architectural projects that redefine the concept of luxury and sophistication, with attention to the smallest details.',
+                'dev1-title': 'Premium Residential',
+                'dev1-desc': 'Gated community with luxury apartments, pool, spa, gym and 24/7 concierge services.',
+                'dev1-location': 'Oeiras • From €380,000',
+                'dev2-title': 'Eco Village',
+                'dev2-desc': 'Sustainable homes with solar panels, water recycling systems and private gardens.',
+                'dev2-location': 'Sintra • From €520,000',
+                'investor-title': 'Investor Benefits',
+                'benefit1-title': 'Guaranteed Returns',
+                'benefit1-desc': 'Average ROI of 6-8% per year with premium rental contracts',
+                'benefit2-title': 'Premium Location',
+                'benefit2-desc': 'High appreciation areas with excellent infrastructure',
+                'benefit3-title': 'Full Support',
+                'benefit3-desc': 'Complete investment management with quarterly reports',
+                'exclusive-btn': 'Exclusive Opportunities',
+                'about-title': 'Your Trusted Consultant',
+                'about-subtitle': 'Experience, dedication and proven results in the luxury real estate market',
+                'consultant-title': 'Certified Real Estate Consultant',
+                'consultant-name': 'Susana Freire',
+                'consultant-desc': 'Years of experience in the luxury real estate market, I dedicate myself to finding the best solutions for demanding clients. My passion is turning dreams into reality, offering a personalized service that goes beyond the simple real estate transaction.',
+                'specialties-title': 'Areas of Specialization',
+                'specialty1': 'Luxury Properties',
+                'specialty2': 'Real Estate Investment',
+                'specialty3': 'Financial Consulting',
+                'specialty4': 'Wealth Management',
+                'award1': 'TOP PRODUCER 2023/24',
+                'award2': 'Top Sales 2022',
+                'award3': 'Client Excellence',
+                'award4': 'Quality Award',
+                'testimonials-title': 'What Our Clients Say',
+                'testimonials-subtitle': 'Testimonials from clients who trusted our expertise to realize their real estate dreams',
+                'testimonial1-role': 'Investor',
+                'testimonial1-text': '"Susana exceeded all expectations. She found me the perfect investment and accompanied the entire process with exceptional professionalism."',
+                'testimonial2-role': 'Buyer',
+                'testimonial2-text': '"Thank you for making the purchase of our home such a smooth process. The attention to detail and market knowledge were impressive."',
+                'testimonial3-role': 'Seller',
+                'testimonial3-text': '"I sold my property above market value in record time. I highly recommend Susana\'s services."',
+                'financing-title': 'Financing Solutions',
+                'financing-subtitle': 'Partnerships with leading financial institutions to offer the best credit conditions',
+                'partner-title': 'Partnerships with +10 Institutions',
+                'partner-desc': 'Privileged access to the best market conditions through our network of financial partners',
+                'benefit-rate': 'Competitive interest rates',
+                'benefit-approval': '48h approval',
+                'benefit-transfer': 'Free loan transfer',
+                'benefit-support': 'Personalized support',
+                'transfer-title': 'Loan Transfer',
+                'transfer-desc': 'Save thousands of euros by transferring your home loan. We analyze your current situation and find the best solution.',
+                'savings-title': 'Average Savings:',
+                'savings-amount': '€15,000 - €30,000',
+                'savings-period': 'over the loan term',
+                'financing-cta': 'Simulate Financing',
+                'financing-modal-title': 'Financing Simulation',
+                'financing-modal-text': 'Fill in the details below to receive a personalized simulation.',
+                'financing-form-value': 'Property Value',
+                'financing-form-entrada': 'Down Payment',
+                'financing-form-prazo': 'Term (years)',
+                'financing-form-submit': 'Request Simulation',
+                'contact-title': 'Get in Touch',
+                'contact-subtitle': 'Ready to help with your next real estate project',
+                'form-name': 'Name',
+                'form-phone': 'Phone',
+                'form-email': 'Email',
+                'form-interest': 'Main Interest',
+                'interest-buy': 'Buy Property',
+                'interest-sell': 'Sell Property',
+                'interest-invest': 'Investment',
+                'interest-finance': 'Financing',
+                'interest-other': 'Other',
+                'form-help': 'How can I help?',
+                'form-submit': 'Send Message',
+                'footer-tagline': '"Your real estate dream is my mission"',
+                'footer-phone': 'Mobile',
+                'footer-whatsapp': 'WhatsApp',
+                'footer-email': 'E-mail',
+                'footer-copyright': '© 2025 Susana Freire - RE/MAX Vantagem Home. All rights reserved.'
+            }
+        };
+
+        let currentLanguage = 'pt';
+
+        function translatePage(lang) {
+            currentLanguage = lang;
+            const elements = document.querySelectorAll('[data-translate]');
+            
+            elements.forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+
+            // Update active button state
+            document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+            // Update placeholder
+            const placeholder = document.querySelector('#mensagem');
+            if (placeholder) {
+                placeholder.placeholder = lang === 'pt' ? 
+                    'Descreva o seu projeto ou necessidade...' : 
+                    'Describe your project or need...';
+            }
+        }
+
+        function handleContactForm(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Simulate form submission
+            alert(currentLanguage === 'pt' ? 
+                'Obrigada pela sua mensagem! Entrarei em contato em breve.' : 
+                'Thank you for your message! I will contact you soon.');
+            
+            event.target.reset();
+        }
+
+        function showExclusiveOpportunities() {
+            alert(currentLanguage === 'pt' ? 
+                '🔥 Oportunidades Exclusivas!\n\nEntre em contato comigo para conhecer os projetos mais exclusivos do mercado. Investimentos com rentabilidade garantida e condições especiais para os meus clientes.' :
+                '🔥 Exclusive Opportunities!\n\nContact me to learn about the most exclusive market projects. Investments with guaranteed returns and special conditions for my clients.');
+        }
+
+        function openPropertyModal(propertyId) {
+            const modal = document.getElementById('propertyModal');
+            const content = document.getElementById('modalContent');
+            
+            // Simple property details for demonstration
+            const properties = {
+                1: {
+                    title: currentLanguage === 'pt' ? 'Apartamento T3 - Lisboa' : '3-Bedroom Apartment - Lisbon',
+                    price: '€450.000',
+                    description: currentLanguage === 'pt' ? 
+                        'Moderno apartamento com vista para o rio, totalmente renovado com acabamentos de luxo. Localizado no coração de Lisboa, este imóvel oferece o equilíbrio perfeito entre tradição e modernidade.' :
+                        'Modern apartment with river view, fully renovated with luxury finishes. Located in the heart of Lisbon, this property offers the perfect balance between tradition and modernity.',
+                    features: currentLanguage === 'pt' ? 
+                        ['3 Quartos', '2 Casas de Banho', '120 m²', 'Vista Rio', 'Garagem'] :
+                        ['3 Bedrooms', '2 Bathrooms', '120 m²', 'River View', 'Garage']
+                },
+                2: {
+                    title: currentLanguage === 'pt' ? 'Moradia T4 - Cascais' : '4-Bedroom House - Cascais',
+                    price: '€750.000',
+                    description: currentLanguage === 'pt' ? 
+                        'Casa familiar com jardim e piscina, em zona premium com vista para o mar. Uma propriedade única que combina o charme tradicional com o conforto moderno.' :
+                        'Family home with garden and pool, in premium area with sea view. A unique property that combines traditional charm with modern comfort.',
+                    features: currentLanguage === 'pt' ? 
+                        ['4 Quartos', '3 Casas de Banho', '250 m²', 'Piscina', 'Jardim'] :
+                        ['4 Bedrooms', '3 Bathrooms', '250 m²', 'Pool', 'Garden']
+                },
+                3: {
+                    title: currentLanguage === 'pt' ? 'Loft T2 - Porto' : '2-Bedroom Loft - Porto',
+                    price: '€320.000',
+                    description: currentLanguage === 'pt' ? 
+                        'Espaço único no centro histórico, ideal para investimento ou residência criativa. Com uma arquitetura impressionante e localização privilegiada.' :
+                        'Unique space in historic center, ideal for investment or creative residence. With impressive architecture and prime location.',
+                    features: currentLanguage === 'pt' ? 
+                        ['2 Quartos', '1 Casa de Banho', '80 m²', 'Centro Histórico', 'Varanda'] :
+                        ['2 Bedrooms', '1 Bathroom', '80 m²', 'Historic Center', 'Balcony']
+                }
+            };
+            
+            const property = properties[propertyId];
+            
+            content.innerHTML = `
+                <h3 class="text-2xl font-bold mb-2">${property.title}</h3>
+                <div class="text-gold-600 text-xl font-bold mb-4">${property.price}</div>
+                <p class="text-gray-600 mb-6">${property.description}</p>
+                <div class="mb-6">
+                    <h4 class="font-semibold mb-2">${currentLanguage === 'pt' ? 'Características' : 'Features'}</h4>
+                    <div class="grid grid-cols-2 gap-2">
+                        ${property.features.map(feature => `<div class="flex items-center"><i class="fas fa-check text-gold-500 mr-2"></i> ${feature}</div>`).join('')}
+                    </div>
+                </div>
+                <button onclick="closePropertyModal()" class="btn-gold w-full py-3 rounded-lg font-semibold">${currentLanguage === 'pt' ? 'Agendar Visita' : 'Schedule Visit'}</button>
+            `;
+            
+            modal.style.display = 'flex';
+        }
+
+        function closePropertyModal() {
+            document.getElementById('propertyModal').style.display = 'none';
+        }
+
+        function openFinancingModal() {
+            document.getElementById('financingModal').style.display = 'flex';
+        }
+
+        function closeFinancingModal() {
+            document.getElementById('financingModal').style.display = 'none';
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const propertyModal = document.getElementById('propertyModal');
+            const financingModal = document.getElementById('financingModal');
+            
+            if (event.target === propertyModal) {
+                propertyModal.style.display = 'none';
+            }
+            
+            if (event.target === financingModal) {
+                financingModal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
